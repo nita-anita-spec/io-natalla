@@ -563,6 +563,106 @@ body.ingal #v-home .slide .pic{height:calc(100svh - 250px)}
 <script>
 const ARTIST_EMAIL = "ionatalla.art@gmail.com";
 const SERIES = [
+{
+ "id": "a-date-with-destiny",
+ "title": "A Date with Destiny",
+ "kind": "Single work",
+ "short": "Some encounters stay with us for a lifetime.",
+ "statement": [
+  "Sometimes a single encounter becomes the starting point of a new story. Venice is a city where love, romance and human destinies intertwine. This work captures a special moment when chance and destiny seem to meet at a single point.",
+  "Some encounters stay with us for a lifetime."
+ ],
+ "technique": "Acrylic and mixed media on canvas",
+ "w": 28,
+ "h": 35,
+ "status": "available",
+ "works": [
+  {
+   "id": "a-date-with-destiny-work",
+   "n": "",
+   "title": "A Date with Destiny",
+   "img": "dd-1",
+   "price": 3200,
+   "text": "Sometimes a single encounter becomes the starting point of a new story. This work captures a special moment in Venice, when chance and destiny seem to meet at a single point.",
+   "long": "Some encounters stay with us for a lifetime."
+  }
+ ],
+ "cover": "dd-1",
+ "hero": "dd-1",
+ "year": 2026
+},
+{
+ "id": "dreams-come-true",
+ "title": "Dreams Come True",
+ "kind": "Single work",
+ "short": "Everything begins with an image within.",
+ "statement": [
+  "A dream is more than an image of a desired future. It is an inner impulse that gradually takes shape in our reality. The work explores the power of imagination, belief in our own desires, and our ability to create the space in which aspirations can become real.",
+  "Everything begins with an image within."
+ ],
+ "technique": "Acrylic and mixed media on canvas",
+ "w": 40,
+ "h": 50,
+ "status": "available",
+ "works": [
+  {
+   "id": "dreams-come-true-work",
+   "n": "",
+   "title": "Dreams Come True",
+   "img": "dc-1",
+   "price": 2790,
+   "text": "A dream is more than an image of a desired future. It is an inner impulse that gradually takes shape in our reality.",
+   "long": "Everything begins with an image within."
+  }
+ ],
+ "cover": "dc-1",
+ "hero": "dc-1",
+ "year": 2026
+},
+{
+ "id": "masculine-feminine",
+ "title": "Masculine / Feminine",
+ "name": "Masculine / Feminine",
+ "kind": "Diptych",
+ "short": "Two creative energies: one directed outward, one unfolding from within.",
+ "statement": [
+  "The masculine principle as a creative energy directed outward: strength, impulse, movement.",
+  "The feminine principle as a creative energy unfolding from within: harmony, attraction, fulfilment."
+ ],
+ "technique": "Acrylic on paper",
+ "support": "works on paper",
+ "w": 50,
+ "h": 70,
+ "status": "available",
+ "hang": {
+  "cols": 2,
+  "order": "ltr",
+  "gap": 5,
+  "reading": "Left to right"
+ },
+ "works": [
+  {
+   "id": "masculine",
+   "n": "I",
+   "title": "Masculine",
+   "img": "mf-1",
+   "price": 2200,
+   "text": "Strength, impulse, movement. The masculine principle as a creative energy directed outward."
+  },
+  {
+   "id": "feminine",
+   "n": "II",
+   "title": "Feminine",
+   "img": "mf-2",
+   "price": 3000,
+   "text": "Harmony, attraction, fulfilment. The feminine principle as a creative energy unfolding from within."
+  }
+ ],
+ "cover": "mf-1",
+ "hero": "mf-1",
+ "year": 2026,
+ "all": "mf-all"
+},
  {
   "id": "space-of-search",
   "title": "Space of Search",
@@ -894,7 +994,8 @@ const SERIES = [
   "year": 2026,
   "name": "We Are Part of One",
   "install": "85 × 215 cm",
-  "all": "wp-all"
+  "all": "wp-all",
+  "nfs": true
  },
  {
   "id": "threads-of-wisdom",
@@ -955,6 +1056,7 @@ const SERIES = [
     "n": "V",
     "title": "The Journey Begins",
     "img": "tw-5",
+    "nfs": true,
     "text": "With every new experience, we discover that the freedom to explore grows from the confidence nurtured within us.",
     "long": "Life unfolds through new experiences, challenges and discoveries. With every step she realises that true freedom grows from the confidence nurtured long before her journey began."
    },
@@ -1089,7 +1191,7 @@ const SERIES = [
     "n": "II",
     "title": "Rainbow Chord",
     "img": "ve-1",
-    "sold": true,
+    "nfs": true,
     "text": "Pale gold, rose and lagoon blue laid in thin washes, so that the light seems to come from inside the canvas."
    }
   ],
@@ -1225,7 +1327,7 @@ function setBtn(s,outline){ const have=inCart("series",s.id), both=s.kind==="Two
               : `<button class="btn ${!outline&&soldAsSet(s)?"solid":""}" data-toggle="series:${s.id}"><span>${both?"Collect both works":"Collect the complete "+unit(s)}</span><span>+</span></button>`; }
 function removeFromCart(t,id){ cart=cart.filter(c=>!(c.t===t&&c.id===id)); saveCart(); toast(`${t==="work"?BY_W[id].title:BY_S[id].title} removed from your collection`); if(route!=="home"&&route!=="gallery") go(route,false,true); }
 const cartItem=c=>c.t==="work"?{title:BY_W[c.id].title, sub:`${BY_W[c.id].s.title} · ${size(BY_W[c.id].s)}`, im:BY_W[c.id].img}
-                               :{title:BY_S[c.id].title, sub:`Complete ${unit(BY_S[c.id])} · ${nCanv(BY_S[c.id])} canvases`, im:BY_S[c.id].cover};
+                               :{title:BY_S[c.id].title, sub:`Complete ${unit(BY_S[c.id])} · ${nCanv(BY_S[c.id])} ${BY_S[c.id].support||"canvases"}`, im:BY_S[c.id].cover};
 
 /* ---------- GALLERY: one vertical slide per painting ---------- */
 function buildHome(){
@@ -1281,7 +1383,7 @@ function renderSeries(id){
     </section>
     <a class="next" href="#series-${nx.id}" data-series="${nx.id}"><div class="grid">
       <div class="c12" style="display:grid;gap:10px"><span class="cap mute">Next series</span><span class="disp">${esc(nx.title)}</span></div>
-      <div class="c3 cap">${esc(nx.kind)}<br><span class="mute">${nCanv(nx)} canvases · ${size(nx)}</span></div>
+      <div class="c3 cap">${esc(nx.kind)}<br><span class="mute">${nCanv(nx)} ${nx.support||(nCanv(nx)===1?"canvas":"canvases")} · ${size(nx)}</span></div>
       <div class="thumb"><img src="${img(nx.cover,1)}" alt="" loading="lazy"></div></div></a>
     ${footer()}`;
 }
@@ -1295,7 +1397,7 @@ function renderWork(id){
   else if(isNfs(w)) buy=`<button class="btn solid" disabled><span>Not for sale</span><span></span></button><button class="btn" data-ask="work:${w.id}"><span>Ask about this work</span><span>→</span></button>`;
   else if(s.onRequest) buy=`<button class="btn solid" data-ask="work:${w.id}"><span>Ask about this work</span><span>→</span></button>`;
   else if(set){ const have=inCart("series",s.id);
-    note=s.diptychOneImage?"Offered as the complete diptych.":`Chapter ${esc(w.n)} of ${esc(s.title)}. Available on its own or with the complete ${unit(s)} of ${nCanv(s)} canvases.`;
+    note=s.diptychOneImage?"Offered as the complete diptych.":`Chapter ${esc(w.n)} of ${esc(s.title)}. Available on its own${anyOff(s)?"":` or with the complete ${unit(s)} of ${nCanv(s)} canvases`}.`;
     buy=`${s.diptychOneImage?"":workBtn(w)}${anyOff(s)?"":setBtn(s,!s.diptychOneImage)}
       <button class="btn" data-ask="work:${w.id}"><span>Ask about this work</span><span>→</span></button>`; }
   else { const have=inCart("work",w.id);
@@ -1326,7 +1428,7 @@ function renderWork(id){
       <div class="c14 pn cap">${prev?`<a class="hov" href="#work-${prev.id}" data-work="${prev.id}">← ${esc(prev.title)}</a>`:`<a class="hov" href="#gallery" data-gallery="${w.id}">← Back to Gallery</a>`}${next?`<a class="hov" href="#work-${next.id}" data-work="${next.id}">${esc(next.title)} →</a>`:`<a class="hov" href="#gallery" data-gallery="${w.id}">Back to Gallery →</a>`}</div>
     </section>
     ${more.length?`<section class="grid" style="padding-bottom:clamp(80px,10vw,160px);row-gap:12px"><div class="c14 cap">More from ${esc(s.name||s.title)}</div>
-      <div class="more4">${more.map(o=>`<a class="theme" href="#work-${o.id}" data-work="${o.id}"><span class="im" style="aspect-ratio:3/4;background:var(--soft);display:block;overflow:hidden"><img src="${img(o.img,1)}" alt="${esc(o.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover"></span><span class="cap">${o.n?esc(o.n)+". ":""}${esc(wTitle(o))}${isSold(o)?" · Sold":""}</span></a>`).join("")}</div></section>`:""}
+      <div class="more4">${more.map(o=>`<a class="theme" href="#work-${o.id}" data-work="${o.id}"><span class="im" style="aspect-ratio:3/4;background:var(--soft);display:block;overflow:hidden"><img src="${img(o.img,1)}" alt="${esc(o.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover"></span><span class="cap">${o.n?esc(o.n)+". ":""}${esc(wTitle(o))}${wStatus(o)?" · "+wStatus(o):""}</span></a>`).join("")}</div></section>`:""}
     ${footer()}`;
 }
 
